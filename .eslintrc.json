@@ -1,0 +1,19 @@
+{
+  "env": {
+    "node": true,
+    "es2022": true,
+    "commonjs": true
+  },
+  "extends": "eslint:recommended",
+  "parserOptions": {
+    "ecmaVersion": 2022
+  },
+  "rules": {
+    "no-console": "off",
+    "no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }],
+    "no-debugger": "error",
+    "prefer-const": "error",
+    "eqeqeq": ["error", "always"],
+    "no-var": "error"
+  }
+}
