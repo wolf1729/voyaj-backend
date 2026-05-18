@@ -1,4 +1,3 @@
-const jwt = require('jsonwebtoken');
 const { verifyToken } = require('../utils/jwt');
 const User = require('../models/User');
 

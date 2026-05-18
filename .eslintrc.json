@@ -4,16 +4,52 @@
     "es2022": true,
     "commonjs": true
   },
-  "extends": "eslint:recommended",
+  "extends": [
+    "eslint:recommended",
+    "plugin:security/recommended",
+    "plugin:promise/recommended"
+  ],
   "parserOptions": {
     "ecmaVersion": 2022
   },
+  "plugins": [
+    "security",
+    "promise"
+  ],
   "rules": {
     "no-console": "off",
-    "no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }],
     "no-debugger": "error",
+    "no-var": "error",
     "prefer-const": "error",
     "eqeqeq": ["error", "always"],
-    "no-var": "error"
+    "no-unused-vars": ["error", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],
+    "no-duplicate-imports": "error",
+    "no-self-compare": "error",
+    "no-template-curly-in-string": "error",
+    "no-unmodified-loop-condition": "error",
+    "no-unreachable-loop": "error",
+    "no-use-before-define": ["error", { "functions": false, "classes": true, "variables": true }],
+    "consistent-return": "error",
+    "curly": ["error", "all"],
+    "default-case": "error",
+    "default-case-last": "error",
+    "dot-notation": "error",
+    "no-caller": "error",
+    "no-eval": "error",
+    "no-implied-eval": "error",
+    "no-new-wrappers": "error",
+    "no-return-await": "error",
+    "no-throw-literal": "error",
+    "prefer-promise-reject-errors": "error",
+    "require-await": "error",
+    "yoda": "error",
+
+    "no-path-concat": "error",
+    "handle-callback-err": ["error", "^(err|error)$"],
+    "no-new-require": "error",
+    "no-mixed-requires": ["error", { "grouping": true, "allowCall": true }],
+    "no-shadow": ["error", { "hoist": "all" }],
+
+    "security/detect-object-injection": "off"
   }
 }

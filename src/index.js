@@ -48,7 +48,7 @@ if (process.env.NODE_ENV !== 'production') {
   });
 }
 
-process.on('unhandledRejection', (err, promise) => {
+process.on('unhandledRejection', (err) => {
   console.log(`Error: ${err.message}`);
 });
 

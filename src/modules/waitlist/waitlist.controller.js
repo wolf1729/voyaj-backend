@@ -10,10 +10,11 @@ const joinWaitlist = async (req, res, next) => {
     const { email } = req.body;
     
     if (!email) {
-      return res.status(400).json({
+      res.status(400).json({
         success: false,
         message: 'Please provide an email',
       });
+      return;
     }
 
     const entry = await waitlistService.addToWaitlist(email);
@@ -23,14 +24,17 @@ const joinWaitlist = async (req, res, next) => {
       data: entry,
       message: 'Successfully joined the waitlist!',
     });
+    return;
   } catch (error) {
     if (error.message === 'Email already on waitlist') {
-      return res.status(400).json({
+      res.status(400).json({
         success: false,
         message: error.message,
       });
+      return;
     }
     next(error);
+    return;
   }
 };
 

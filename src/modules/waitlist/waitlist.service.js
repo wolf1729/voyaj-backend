@@ -11,7 +11,7 @@ const addToWaitlist = async (email) => {
     throw new Error('Email already on waitlist');
   }
   
-  return await Waitlist.create({ email });
+  return Waitlist.create({ email });
 };
 
 module.exports = {
