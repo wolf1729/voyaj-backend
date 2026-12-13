@@ -1,10 +1,8 @@
 const express = require('express');
 const router = express.Router();
+const tripController = require("./trip.controller")
+const { protect } = require('../../middleware/authMiddleware');
 
-router.get('/trip-health-check', (req, res) => {
-    res.status(200).json({
-        message: "Trip API Endpoint active"
-    })
-});
+router.post("/create-trip", protect, tripController.createTrip)
 
 module.exports = router;

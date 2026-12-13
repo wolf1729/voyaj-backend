@@ -1,14 +1,13 @@
+require('dotenv').config();
+
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
 const connectDB = require('./config/db');
-const { errorHandler, notFound } = require('./middleware/errorMiddleware');
 const authRoutes = require('./modules/auth/auth.routes');
 const waitlistRoutes = require('./modules/waitlist/waitlist.routes');
-const tripRoutes = require('./modules/trip/trip.routes')
-
-require('dotenv').config();
+const tripRoutes = require('./modules/trip/trip.routes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -16,9 +15,17 @@ const PORT = process.env.PORT || 3000;
 // Connect to Database
 connectDB();
 
+const allowedOrigins = [
+  "http://localhost:3000",
+  "https://app.voyaj.xyz"
+]
+
 // Security Middlewares
 app.use(helmet());
-app.use(cors());
+app.use(cors({
+  origin: allowedOrigins
+}));
+app.use(express.json())
 
 // Request Logging
 if (process.env.NODE_ENV !== 'production') {
@@ -37,19 +44,11 @@ app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/waitlist', waitlistRoutes);
 app.use('/api/v1/trip', tripRoutes)
 
-// Error Handling
-app.use(notFound);
-app.use(errorHandler);
-
 // Listen only if not on Vercel
 if (process.env.NODE_ENV !== 'production') {
   app.listen(PORT, () => {
     console.log(`Server running in ${process.env.NODE_ENV} mode on port ${PORT}`);
   });
 }
-
-process.on('unhandledRejection', (err) => {
-  console.log(`Error: ${err.message}`);
-});
 
 module.exports = app;

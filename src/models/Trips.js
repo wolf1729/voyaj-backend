@@ -15,6 +15,7 @@ const tripSchema = new mongoose.Schema({
   },
   startDate: {
     type: Date,
+    default: ""
   },
   noOfDays: {
     type: Number,
