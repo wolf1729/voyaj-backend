@@ -5,8 +5,10 @@
     "target": "ES2023",
     "lib": ["ES2023"],
     // Vercel turns strict off when module is not set, so keep both explicit.
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    // Vercel resolves imports without a per-file ESM mode. Bundler selects
+    // the import declarations for dual packages such as Helmet.
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
     "types": ["node"],
     "strict": true,
     "noImplicitReturns": true,
