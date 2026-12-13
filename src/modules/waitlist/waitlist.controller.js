@@ -1,43 +1,52 @@
-const waitlistService = require('./waitlist.service');
+import { sendWaitlistConfirmation } from "../../utils/emailService.js";
+import Joi from "joi";
+import * as waitlistService from "./waitlist.service.js";
+
+const joinSchema = Joi.object({
+  email: Joi.string().trim().lowercase().max(254).email({ tlds: { allow: false } }).required(),
+  destination: Joi.string().trim().max(100).allow(''),
+});
 
 /**
- * @desc    Add email to waitlist
- * @route   POST /api/waitlist
+ * @desc    Add email to waitlist. An email that is already on the list also counts as
+ *          success and gets the same response, so the endpoint does not show who has joined.
+ * @route   POST /api/v1/waitlist
+ * @body    { email: string, destination?: string }
  * @access  Public
  */
 const joinWaitlist = async (req, res, next) => {
-  try {
-    const { email } = req.body;
-    
-    if (!email) {
-      res.status(400).json({
-        success: false,
-        message: 'Please provide an email',
-      });
-      return;
-    }
+  const { error: validationError, value } = joinSchema.validate(req.body ?? {}, {
+    stripUnknown: true,
+  });
 
-    const entry = await waitlistService.addToWaitlist(email);
-
-    res.status(201).json({
-      success: true,
-      data: entry,
-      message: 'Successfully joined the waitlist!',
+  if (validationError) {
+    res.status(400).json({
+      success: false,
+      message: validationError.details[0].message,
     });
     return;
-  } catch (error) {
-    if (error.message === 'Email already on waitlist') {
-      res.status(400).json({
-        success: false,
-        message: error.message,
-      });
-      return;
+  }
+
+  try {
+    const { entry, created } = await waitlistService.addToWaitlist(value.email, value.destination || undefined);
+    if (created) {
+      try {
+        await sendWaitlistConfirmation(entry);
+      } catch (error) {
+        // Keep the signup even if the email provider is unavailable.
+        console.error("Waitlist confirmation failed", entry._id, error.message);
+      }
     }
+
+    res.status(200).json({
+      success: true,
+      message: 'You are on the waitlist.',
+    });
+  } catch (error) {
     next(error);
-    return;
   }
 };
 
-module.exports = {
+export {
   joinWaitlist,
 };

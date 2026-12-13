@@ -1,6 +1,6 @@
-const admin = require('../../config/firebase');
-const User = require('../../models/User');
-const { signToken } = require('../../utils/jwt');
+import admin from "../../config/firebase.js";
+import User from "../../models/User.js";
+import { signToken } from "../../utils/jwt.js";
 
 /**
  * Verify Firebase ID Token and extract user info
@@ -74,7 +74,7 @@ const loginUser = async (uid) => {
   };
 };
 
-module.exports = {
+export {
   verifyFirebaseToken,
   registerUser,
   loginUser,

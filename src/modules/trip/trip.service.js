@@ -1,4 +1,4 @@
-const Trip = require("../../models/Trips")
+import Trip from "../../models/Trips.js";
 
 const createTrip = async(uid, destination, startDate, noOfDays, budget, visibility, members) => {
     const trip = await Trip.create({
@@ -14,4 +14,4 @@ const createTrip = async(uid, destination, startDate, noOfDays, budget, visibili
     return trip;
 }
 
-module.exports = { createTrip }
+export { createTrip }

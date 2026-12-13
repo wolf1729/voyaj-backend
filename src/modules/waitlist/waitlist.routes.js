@@ -1,7 +1,8 @@
-const express = require('express');
+import express from "express";
+import * as waitlistController from "./waitlist.controller.js";
+
 const router = express.Router();
-const waitlistController = require('./waitlist.controller');
 
 router.post('/', waitlistController.joinWaitlist);
 
-module.exports = router;
+export default router;

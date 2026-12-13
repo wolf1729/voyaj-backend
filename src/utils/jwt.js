@@ -1,4 +1,4 @@
-const jwt = require('jsonwebtoken');
+import jwt from "jsonwebtoken";
 
 /**
  * Signs a JWT token with the provided payload.
@@ -21,7 +21,7 @@ const verifyToken = (token) => {
   return jwt.verify(token, process.env.JWT_SECRET);
 };
 
-module.exports = {
+export {
   signToken,
   verifyToken,
 };

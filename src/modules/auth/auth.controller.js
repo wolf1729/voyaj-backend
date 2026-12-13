@@ -1,5 +1,5 @@
-const authService = require('./auth.service');
-const Joi = require('joi');
+import * as authService from "./auth.service.js";
+import Joi from "joi";
 
 const register = async (req, res) => {
   const schema = Joi.object({
@@ -56,7 +56,7 @@ const login = async (req, res) => {
   });
 };
 
-module.exports = {
+export {
   register,
   login,
 };

@@ -1,13 +1,13 @@
-require('dotenv').config();
+import "dotenv/config";
 
-const express = require('express');
-const cors = require('cors');
-const helmet = require('helmet');
-const morgan = require('morgan');
-const connectDB = require('./config/db');
-const authRoutes = require('./modules/auth/auth.routes');
-const waitlistRoutes = require('./modules/waitlist/waitlist.routes');
-const tripRoutes = require('./modules/trip/trip.routes');
+import express from "express";
+import cors from "cors";
+import helmet from "helmet";
+import morgan from "morgan";
+import connectDB from "./config/db.js";
+import authRoutes from "./modules/auth/auth.routes.js";
+import waitlistRoutes from "./modules/waitlist/waitlist.routes.js";
+import tripRoutes from "./modules/trip/trip.routes.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -17,6 +17,8 @@ connectDB();
 
 const allowedOrigins = [
   "http://localhost:3000",
+  "https://voyaj.xyz",
+  "https://www.voyaj.xyz",
   "https://app.voyaj.xyz"
 ]
 
@@ -51,4 +53,4 @@ if (process.env.NODE_ENV !== 'production') {
   });
 }
 
-module.exports = app;
+export default app;

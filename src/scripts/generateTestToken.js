@@ -1,11 +1,8 @@
-const path = require('path');
-const dotenv = require('dotenv');
+import https from "node:https";
+import dotenv from "dotenv";
 
-// Load environment variables from .env file
-dotenv.config({ path: path.join(__dirname, '../../.env') });
-
-const admin = require('../config/firebase');
-const https = require('https');
+dotenv.config({ path: new URL("../../.env", import.meta.url) });
+const { default: admin } = await import("../config/firebase.js");
 
 /**
  * Script to generate a Firebase ID Token for testing purposes.

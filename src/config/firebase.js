@@ -1,4 +1,4 @@
-const admin = require('firebase-admin');
+import admin from "firebase-admin";
 
 // Note: For production, you should use a service account key file path
 // or environment variables for each field.
@@ -43,4 +43,4 @@ if (!admin.apps.length) {
   }
 }
 
-module.exports = admin;
+export default admin;

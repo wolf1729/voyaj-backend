@@ -1,5 +1,5 @@
-const User = require("../../models/User")
-const tripService = require("./trip.service")
+import User from "../../models/User.js";
+import * as tripService from "./trip.service.js";
 
 const createTrip = async(req, res) => {
     const { uid, destination, startDate, noOfDays, budget, visibility, members } = req.body
@@ -68,4 +68,4 @@ const createTrip = async(req, res) => {
     }
 }
 
-module.exports = { createTrip }
+export { createTrip }

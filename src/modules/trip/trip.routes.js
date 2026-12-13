@@ -1,8 +1,9 @@
-const express = require('express');
+import express from "express";
+import * as tripController from "./trip.controller.js";
+import { protect } from "../../middleware/authMiddleware.js";
+
 const router = express.Router();
-const tripController = require("./trip.controller")
-const { protect } = require('../../middleware/authMiddleware');
 
 router.post("/create-trip", protect, tripController.createTrip)
 
-module.exports = router;
+export default router;

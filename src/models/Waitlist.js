@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from "mongoose";
 
 const WaitlistSchema = new mongoose.Schema(
   {
@@ -6,10 +6,16 @@ const WaitlistSchema = new mongoose.Schema(
       type: String,
       required: [true, 'Please add an email'],
       unique: true,
-      match: [
-        /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,5}$/,
-        'Please add a valid email',
-      ],
+      trim: true,
+      lowercase: true,
+      maxlength: 254,
+      // Accepts any top-level domain length, so addresses such as name@agency.travel are valid.
+      match: [/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, 'Please add a valid email'],
+    },
+    destination: {
+      type: String,
+      trim: true,
+      maxlength: 100,
     },
     joinedAt: {
       type: Date,
@@ -21,5 +27,4 @@ const WaitlistSchema = new mongoose.Schema(
   }
 );
 
-module.exports = mongoose.model('Waitlist', WaitlistSchema);
-
+export default mongoose.model('Waitlist', WaitlistSchema);
