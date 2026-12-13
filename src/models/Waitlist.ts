@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose, { type HydratedDocumentFromSchema } from "mongoose";
 
 const WaitlistSchema = new mongoose.Schema(
   {
@@ -26,5 +26,7 @@ const WaitlistSchema = new mongoose.Schema(
     timestamps: true,
   }
 );
+
+export type WaitlistDocument = HydratedDocumentFromSchema<typeof WaitlistSchema>;
 
 export default mongoose.model('Waitlist', WaitlistSchema);

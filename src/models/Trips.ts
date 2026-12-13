@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose, { type InferSchemaType } from "mongoose";
 
 const tripSchema = new mongoose.Schema({
   uid: {
@@ -34,6 +34,8 @@ const tripSchema = new mongoose.Schema({
   },
   members: [{ type: String }], // Firebase UIDs
 }, { timestamps: true });
+
+export type TripFields = InferSchemaType<typeof tripSchema>;
 
 const Trip = mongoose.model('Trip', tripSchema);
 

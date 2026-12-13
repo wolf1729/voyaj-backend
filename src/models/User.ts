@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose, { type HydratedDocumentFromSchema } from "mongoose";
 
 const userSchema = new mongoose.Schema({
   uid: {
@@ -26,6 +26,8 @@ const userSchema = new mongoose.Schema({
 }, {
   timestamps: true,
 });
+
+export type UserDocument = HydratedDocumentFromSchema<typeof userSchema>;
 
 const User = mongoose.model('User', userSchema);
 

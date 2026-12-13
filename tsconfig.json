@@ -1,0 +1,26 @@
+{
+  // Vercel compiles src/ itself when it deploys, using these options,
+  // and fails the deploy on a type error. Run `npm run typecheck` to check locally.
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    // Vercel turns strict off when module is not set, so keep both explicit.
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "types": ["node"],
+    "strict": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    // Keep the code loadable by tools that strip types file by file (tsx, Vercel).
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "erasableSyntaxOnly": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    // Only reached by a plain `tsc`: the scripts pass --noEmit.
+    "rootDir": ".",
+    "outDir": "dist"
+  },
+  "include": ["src", "test"]
+}

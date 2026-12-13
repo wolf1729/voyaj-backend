@@ -1,8 +1,19 @@
+import type { Request, Response } from "express";
 import * as authService from "./auth.service.js";
 import Joi from "joi";
 
-const register = async (req, res) => {
-  const schema = Joi.object({
+interface RegisterBody {
+  idToken: string;
+  username: string;
+  img?: string;
+}
+
+interface LoginBody {
+  idToken: string;
+}
+
+const register = async (req: Request, res: Response): Promise<void> => {
+  const schema = Joi.object<RegisterBody>({
     idToken: Joi.string().required(),
     username: Joi.string().required(),
     img: Joi.string().allow(''),
@@ -14,7 +25,7 @@ const register = async (req, res) => {
     throw new Error(error.details[0].message);
   }
 
-  const { idToken, username, img } = req.body;
+  const { idToken, username, img } = req.body as RegisterBody;
 
   const decodedToken = await authService.verifyFirebaseToken(idToken);
   const { uid, email } = decodedToken;
@@ -32,8 +43,8 @@ const register = async (req, res) => {
   });
 };
 
-const login = async (req, res) => {
-  const schema = Joi.object({
+const login = async (req: Request, res: Response): Promise<void> => {
+  const schema = Joi.object<LoginBody>({
     idToken: Joi.string().required(),
   });
 
@@ -43,7 +54,7 @@ const login = async (req, res) => {
     throw new Error(error.details[0].message);
   }
 
-  const { idToken } = req.body;
+  const { idToken } = req.body as LoginBody;
 
   const decodedToken = await authService.verifyFirebaseToken(idToken);
   const { uid } = decodedToken;

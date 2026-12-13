@@ -1,8 +1,15 @@
+import type { NextFunction, Request, Response } from "express";
 import { sendWaitlistConfirmation } from "../../utils/emailService.js";
+import { errorMessage } from "../../utils/errors.js";
 import Joi from "joi";
 import * as waitlistService from "./waitlist.service.js";
 
-const joinSchema = Joi.object({
+interface JoinBody {
+  email: string;
+  destination?: string;
+}
+
+const joinSchema = Joi.object<JoinBody>({
   email: Joi.string().trim().lowercase().max(254).email({ tlds: { allow: false } }).required(),
   destination: Joi.string().trim().max(100).allow(''),
 });
@@ -14,7 +21,7 @@ const joinSchema = Joi.object({
  * @body    { email: string, destination?: string }
  * @access  Public
  */
-const joinWaitlist = async (req, res, next) => {
+const joinWaitlist = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   const { error: validationError, value } = joinSchema.validate(req.body ?? {}, {
     stripUnknown: true,
   });
@@ -34,7 +41,7 @@ const joinWaitlist = async (req, res, next) => {
         await sendWaitlistConfirmation(entry);
       } catch (error) {
         // Keep the signup even if the email provider is unavailable.
-        console.error("Waitlist confirmation failed", entry._id, error.message);
+        console.error("Waitlist confirmation failed", entry._id, errorMessage(error));
       }
     }
 

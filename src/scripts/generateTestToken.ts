@@ -1,15 +1,22 @@
 import https from "node:https";
 import dotenv from "dotenv";
+import { errorMessage } from "../utils/errors.js";
 
 dotenv.config({ path: new URL("../../.env", import.meta.url) });
 const { default: admin } = await import("../config/firebase.js");
 
 /**
  * Script to generate a Firebase ID Token for testing purposes.
- * 
+ *
  * Usage:
- * node src/scripts/generateTestToken.js [uid] [email]
+ * npm run gen-token -- [uid] [email]
  */
+
+/** The part of Firebase's signInWithCustomToken response this script reads. */
+interface SignInResponse {
+  idToken?: string;
+  error?: unknown;
+}
 
 async function generateTestToken() {
   const uid = process.argv[2] || `test-user-${Math.floor(Math.random() * 100000)}`;
@@ -52,7 +59,7 @@ async function generateTestToken() {
       });
 
       res.on('end', () => {
-        const response = JSON.parse(data);
+        const response = JSON.parse(data) as SignInResponse;
         if (response.idToken) {
           console.log('\n--- SUCCESS ---');
           console.log('Firebase ID Token:');
@@ -76,7 +83,7 @@ async function generateTestToken() {
     req.end();
 
   } catch (error) {
-    console.error('Failed to generate token:', error.message);
+    console.error('Failed to generate token:', errorMessage(error));
     process.exit(1);
   }
 }

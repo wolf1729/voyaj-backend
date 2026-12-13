@@ -51,5 +51,22 @@
     "no-shadow": ["error", { "hoist": "all" }],
 
     "security/detect-object-injection": "off"
-  }
+  },
+  "ignorePatterns": ["dist/"],
+  "overrides": [
+    {
+      "files": ["*.ts"],
+      "parser": "@typescript-eslint/parser",
+      "extends": ["plugin:@typescript-eslint/recommended"],
+      "rules": {
+        "no-unused-vars": "off",
+        "@typescript-eslint/no-unused-vars": ["error", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],
+        "no-shadow": "off",
+        "@typescript-eslint/no-shadow": ["error", { "hoist": "all" }],
+        "no-use-before-define": "off",
+        "@typescript-eslint/no-use-before-define": ["error", { "functions": false, "classes": true, "variables": true }],
+        "@typescript-eslint/no-namespace": ["error", { "allowDeclarations": true }]
+      }
+    }
+  ]
 }

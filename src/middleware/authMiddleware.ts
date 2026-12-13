@@ -1,17 +1,25 @@
+import type { NextFunction, Request, Response } from "express";
 import { verifyToken } from "../utils/jwt.js";
-import User from "../models/User.js";
+import User, { type UserDocument } from "../models/User.js";
+
+// Adds req.user to Express's Request type. It lives here, not in a .d.ts file,
+// because Vercel only type-checks files that are imported.
+declare global {
+  namespace Express {
+    interface Request {
+      /** Set by `protect` for an authenticated request. */
+      user?: UserDocument;
+    }
+  }
+}
 
 /**
  * Express middleware that protects routes by verifying a Bearer JWT token.
  * Attaches the authenticated user to `req.user` if the token is valid.
- * @async
- * @param {import('express').Request} req - Express request object
- * @param {import('express').Response} res - Express response object
- * @param {import('express').NextFunction} next - Express next middleware function
  * @throws {Error} If no token is provided or the token is invalid/expired
  */
-const protect = async (req, res, next) => {
-  let token;
+const protect = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  let token: string | undefined;
 
   if (
     req.headers.authorization &&
@@ -21,13 +29,14 @@ const protect = async (req, res, next) => {
       token = req.headers.authorization.split(' ')[1];
       const decoded = verifyToken(token);
 
-      req.user = await User.findOne({ uid: decoded.uid });
+      const user = await User.findOne({ uid: decoded.uid });
 
-      if (!req.user) {
+      if (!user) {
         res.status(401);
         throw new Error('User not found');
       }
 
+      req.user = user;
       next();
     } catch (error) {
       console.error(error);

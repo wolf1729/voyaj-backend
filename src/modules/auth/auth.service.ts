@@ -1,26 +1,33 @@
+import type { DecodedIdToken } from "firebase-admin/auth";
 import admin from "../../config/firebase.js";
 import User from "../../models/User.js";
 import { signToken } from "../../utils/jwt.js";
 
+interface NewUser {
+  uid: string;
+  /** Missing when the Firebase account has no email; the User model then rejects it. */
+  email: string | undefined;
+  username: string;
+  img?: string;
+}
+
 /**
  * Verify Firebase ID Token and extract user info
- * @param {string} idToken 
- * @returns {Promise<Object>} decoded token info
+ * @returns decoded token info
  */
-const verifyFirebaseToken = async (idToken) => {
+const verifyFirebaseToken = async (idToken: string): Promise<DecodedIdToken> => {
   try {
     return await admin.auth().verifyIdToken(idToken);
-  } catch (error) {
+  } catch {
     throw new Error('Invalid Firebase token');
   }
 };
 
 /**
  * Register a new user in the database
- * @param {Object} userData { uid, email, username, img }
- * @returns {Promise<Object>} created user and token
+ * @returns created user and token
  */
-const registerUser = async (userData) => {
+const registerUser = async (userData: NewUser) => {
   const { uid, email, username, img } = userData;
 
   // Check if user already exists in DB
@@ -53,10 +60,9 @@ const registerUser = async (userData) => {
 
 /**
  * Login user by verifying Firebase token and checking DB record
- * @param {string} uid 
- * @returns {Promise<Object>} user and token
+ * @returns user and token
  */
-const loginUser = async (uid) => {
+const loginUser = async (uid: string) => {
   const user = await User.findOne({ uid });
 
   if (!user) {
